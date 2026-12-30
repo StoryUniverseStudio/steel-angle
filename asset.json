@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.4.0/asset.schema.json",
+  "schema": 1,
+  "name": "steel-angle",
+  "title": "Steel angle",
+  "description": "An adjustable length of L-shaped steel for Blender, for bed frames, shelves and racks.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/steel-angle",
+  "tags": ["angle", "bed", "frame", "furniture", "hardware", "metal", "modern", "shelf", "steel"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "interface": {
+    "offers": [
+      {
+        "name": "Steel angle",
+        "kind": "node_group",
+        "file": "Steel angle.blend",
+        "settings": [
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 1.0,
+            "min": 0.001,
+            "max": 20.0,
+            "description": "End to end, on the outside"
+          },
+          {
+            "name": "Leg",
+            "type": "number",
+            "unit": "m",
+            "default": 0.051,
+            "min": 0.001,
+            "max": 20.0,
+            "description": "Height of the upright side"
+          },
+          {
+            "name": "Flange",
+            "type": "number",
+            "unit": "m",
+            "default": 0.038,
+            "min": 0.001,
+            "max": 20.0,
+            "description": "Depth of the flat side"
+          },
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.004, "min": 0.001, "max": 20.0, "description": "Of the steel"},
+          {"name": "Mitre", "type": "boolean", "default": false, "description": "Cuts both ends at 45 degrees, to meet others at a corner"},
+          {
+            "name": "Seed",
+            "type": "integer",
+            "default": 1,
+            "min": 0,
+            "max": 100000,
+            "description": "Slightly different wear for each number"
+          },
+          {
+            "name": "Edge wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Marks rubbed edges, for materials that show wear"
+          },
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Metal"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Steel angle", "kind": "object", "file": "Steel angle.blend"}
+    ]
+  }
+}
